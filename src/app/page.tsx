@@ -42,15 +42,21 @@ export default async function Home() {
         </div>
         <div className="relative mx-auto w-full max-w-sm">
           {portrait ? (
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[45%_55%_40%_60%/55%_40%_60%_45%] bg-[var(--accent)] shadow-2xl">
-              <Image
-                src={mediaUrl(portrait)}
-                alt="Portrait of Hamza Idiris"
-                width={640}
-                height={800}
-                priority
-                className="h-full w-full scale-125 -translate-y-4 object-cover object-top drop-shadow-2xl"
+            <div className="relative aspect-[4/5] w-full">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-14 bottom-0 rounded-[45%_55%_40%_60%/55%_40%_60%_45%] bg-[var(--accent)] shadow-2xl"
               />
+              <div className="relative h-full w-full overflow-hidden rounded-b-[45%_55%_40%_60%/55%_40%_60%_45%]">
+                <Image
+                  src={mediaUrl(portrait)}
+                  alt="Portrait of Hamza Idiris"
+                  width={640}
+                  height={800}
+                  priority
+                  className="h-full w-full scale-110 -translate-y-2 object-cover object-top drop-shadow-2xl"
+                />
+              </div>
             </div>
           ) : (
             <div className="relative aspect-[4/5] w-full rounded-[45%_55%_40%_60%/55%_40%_60%_45%] border border-[var(--line)] bg-[var(--surface)]" />
