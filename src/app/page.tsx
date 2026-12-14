@@ -54,7 +54,7 @@ export default async function Home() {
                   width={640}
                   height={800}
                   priority
-                  className="h-full w-full scale-110 -translate-y-2 object-cover object-top drop-shadow-2xl"
+                  className="h-full w-full scale-125 translate-y-1 object-cover object-top drop-shadow-2xl"
                 />
               </div>
             </div>
