@@ -40,12 +40,7 @@ export default async function Skills() {
                   isOddLast ? "md:col-span-2" : ""
                 }`}
               >
-                <div className="mb-4 flex items-center justify-between gap-3">
-                  <h2 className="text-lg font-bold">{cat}</h2>
-                  <span className="rounded-full bg-[var(--bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--muted)]">
-                    {list?.length ?? 0}
-                  </span>
-                </div>
+                <h2 className="mb-4 text-lg font-bold">{cat}</h2>
 
                 <div className="flex flex-wrap gap-2">
                   {list?.map((s) => (
