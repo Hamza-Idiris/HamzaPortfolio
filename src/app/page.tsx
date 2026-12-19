@@ -40,29 +40,31 @@ export default async function Home() {
           <a href="/github" className="ml-3 inline-block rounded-full border border-[var(--line)] px-6 py-3">My GitHub</a>
           {cv && <a href={mediaUrl(cv)} download className="ml-3 inline-block rounded-full border border-[var(--line)] px-6 py-3">Download CV</a>}
         </div>
-        <div className="relative mx-auto w-full max-w-sm">
+        <div className="relative mx-auto w-full max-w-[400px]">
           {portrait ? (
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[360px]">
-              {/* Asymmetrical organic blob starting below the head */}
+            <div className="relative mx-auto aspect-[4/5] w-full">
+              {/* Asymmetrical organic blob (normal bigger size) */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-24 bottom-0 rounded-[44%_56%_38%_62%/54%_42%_58%_46%] border-2 border-white/90 bg-gradient-to-br from-[var(--accent)] via-lime-400 to-emerald-500 shadow-[0_20px_50px_rgba(16,185,129,0.25)]"
+                className="absolute inset-x-0 top-12 bottom-0 rounded-[44%_56%_38%_62%/54%_42%_58%_46%] border-2 border-white/90 bg-gradient-to-br from-[var(--accent)] via-lime-400 to-emerald-500 shadow-[0_20px_50px_rgba(16,185,129,0.25)]"
               />
 
-              {/* Layer 1: Lower body clipped cleanly to the organic blob */}
-              <div className="absolute inset-x-0 top-24 bottom-0 z-10 overflow-hidden rounded-[44%_56%_38%_62%/54%_42%_58%_46%]">
-                <Image
-                  src={mediaUrl(portrait)}
-                  alt="Portrait of Hamza Idiris"
-                  width={640}
-                  height={800}
-                  priority
-                  className="h-[calc(100%+6rem)] w-full -translate-y-24 scale-110 object-cover object-top drop-shadow-2xl"
-                />
+              {/* Layer 1: Body clipped cleanly to the organic blob */}
+              <div className="absolute inset-x-0 top-12 bottom-0 z-10 overflow-hidden rounded-[44%_56%_38%_62%/54%_42%_58%_46%]">
+                <div className="absolute inset-x-0 -top-12 bottom-0">
+                  <Image
+                    src={mediaUrl(portrait)}
+                    alt="Portrait of Hamza Idiris"
+                    width={640}
+                    height={800}
+                    priority
+                    className="h-full w-full -translate-y-4 scale-110 object-cover object-top drop-shadow-2xl"
+                  />
+                </div>
               </div>
 
-              {/* Layer 2: Upper head & hair breaking out cleanly above the blob */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 bottom-24 z-20 overflow-hidden">
+              {/* Layer 2: Head & hair breaking out above the blob (pixel-aligned to Layer 1) */}
+              <div className="pointer-events-none absolute inset-0 z-20 [clip-path:inset(0_0_55%_0)]">
                 <Image
                   src={mediaUrl(portrait)}
                   alt=""
@@ -70,7 +72,7 @@ export default async function Home() {
                   width={640}
                   height={800}
                   priority
-                  className="h-[calc(100%+6rem)] w-full scale-110 object-cover object-top drop-shadow-2xl"
+                  className="h-full w-full -translate-y-4 scale-110 object-cover object-top drop-shadow-2xl"
                 />
               </div>
             </div>
