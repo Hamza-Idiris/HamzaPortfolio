@@ -43,26 +43,39 @@ export default async function Home() {
         <div className="relative mx-auto w-full max-w-sm">
           {portrait ? (
             <div className="relative mx-auto aspect-[4/5] w-full max-w-[360px]">
-              {/* Organic asymmetrical blob with white border, lime-to-emerald gradient, and soft shadow */}
+              {/* Asymmetrical organic blob starting below the head */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-12 bottom-0 rounded-[48%_52%_42%_58%/56%_44%_56%_44%] border-2 border-white/90 bg-gradient-to-br from-[var(--accent)] via-lime-400 to-emerald-500 shadow-[0_20px_50px_rgba(16,185,129,0.25)]"
+                className="absolute inset-x-0 top-24 bottom-0 rounded-[44%_56%_38%_62%/54%_42%_58%_46%] border-2 border-white/90 bg-gradient-to-br from-[var(--accent)] via-lime-400 to-emerald-500 shadow-[0_20px_50px_rgba(16,185,129,0.25)]"
               />
 
-              {/* Single portrait layer: head extends naturally above, lower body clipped to bottom blob curve */}
-              <div className="relative z-10 h-full w-full overflow-hidden rounded-b-[48%_52%_42%_58%/56%_44%_56%_44%]">
+              {/* Layer 1: Lower body clipped cleanly to the organic blob */}
+              <div className="absolute inset-x-0 top-24 bottom-0 z-10 overflow-hidden rounded-[44%_56%_38%_62%/54%_42%_58%_46%]">
                 <Image
                   src={mediaUrl(portrait)}
                   alt="Portrait of Hamza Idiris"
                   width={640}
                   height={800}
                   priority
-                  className="h-full w-full scale-115 -translate-y-2 object-cover object-top drop-shadow-2xl"
+                  className="h-[calc(100%+6rem)] w-full -translate-y-24 scale-110 object-cover object-top drop-shadow-2xl"
+                />
+              </div>
+
+              {/* Layer 2: Upper head & hair breaking out cleanly above the blob */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 bottom-24 z-20 overflow-hidden">
+                <Image
+                  src={mediaUrl(portrait)}
+                  alt=""
+                  aria-hidden="true"
+                  width={640}
+                  height={800}
+                  priority
+                  className="h-[calc(100%+6rem)] w-full scale-110 object-cover object-top drop-shadow-2xl"
                 />
               </div>
             </div>
           ) : (
-            <div className="relative aspect-[4/5] w-full rounded-[48%_52%_42%_58%/56%_44%_56%_44%] border border-[var(--line)] bg-[var(--surface)]" />
+            <div className="relative aspect-[4/5] w-full rounded-[44%_56%_38%_62%/54%_42%_58%_46%] border border-[var(--line)] bg-[var(--surface)]" />
           )}
         </div>
       </section>
