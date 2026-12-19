@@ -58,28 +58,21 @@ export default async function Home() {
                 <path d="M23 31 L35 28" />
               </svg>
 
-              {/* Tilted rounded-square gradient shape + bottom-clipped portrait */}
-              <div className="relative h-full w-full -rotate-6 overflow-hidden rounded-[2.75rem] bg-gradient-to-br from-[var(--accent)] via-emerald-500 to-green-600 shadow-2xl">
+              {/* Tilted rounded-square gradient shape behind the portrait */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-14 bottom-0 -rotate-6 rounded-[2.75rem] bg-gradient-to-br from-[var(--accent)] via-emerald-500 to-green-600 shadow-2xl"
+              />
+
+              {/* Single portrait: head pops out above, bottom clipped cleanly */}
+              <div className="relative z-10 h-full w-full overflow-hidden rounded-b-[2.75rem]">
                 <Image
                   src={mediaUrl(portrait)}
                   alt="Portrait of Hamza Idiris"
                   width={640}
                   height={800}
                   priority
-                  className="h-full w-full rotate-6 scale-125 -translate-y-4 object-cover object-top drop-shadow-2xl"
-                />
-              </div>
-
-              {/* Top pop-out layer so head rises above the tilted square */}
-              <div className="pointer-events-none absolute inset-x-0 -top-12 bottom-1/2 overflow-hidden">
-                <Image
-                  src={mediaUrl(portrait)}
-                  alt=""
-                  aria-hidden="true"
-                  width={640}
-                  height={800}
-                  priority
-                  className="h-[200%] w-full scale-125 translate-y-8 object-cover object-top drop-shadow-2xl"
+                  className="h-full w-full scale-115 -translate-y-2 object-cover object-top drop-shadow-2xl"
                 />
               </div>
             </div>
