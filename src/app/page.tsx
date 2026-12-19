@@ -143,7 +143,7 @@ export default async function Home() {
                 </p>
                 <h3 className="mt-1 text-lg font-bold">{e.title}</h3>
                 <p className="text-sm font-medium text-[var(--muted)]">{e.organization}</p>
-                {e.description && <p className="mt-1.5 max-w-2xl text-sm text-[var(--muted)]">{e.description}</p>}
+                {e.description && <p className="mt-1.5 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-[var(--muted)]">{e.description}</p>}
               </li>
             ))}
           </ol>
