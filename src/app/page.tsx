@@ -40,26 +40,51 @@ export default async function Home() {
           <a href="/github" className="ml-3 inline-block rounded-full border border-[var(--line)] px-6 py-3">My GitHub</a>
           {cv && <a href={mediaUrl(cv)} download className="ml-3 inline-block rounded-full border border-[var(--line)] px-6 py-3">Download CV</a>}
         </div>
-        <div className="relative mx-auto w-full max-w-sm">
+        <div className="relative mx-auto w-full max-w-sm pt-10">
           {portrait ? (
-            <div className="relative aspect-[4/5] w-full">
-              <div
+            <div className="relative mx-auto aspect-square w-full max-w-[340px]">
+              {/* Decorative accent sparks */}
+              <svg
                 aria-hidden="true"
-                className="absolute inset-x-0 top-14 bottom-0 rounded-[45%_55%_40%_60%/55%_40%_60%_45%] bg-[var(--accent)] shadow-2xl"
-              />
-              <div className="relative h-full w-full overflow-hidden rounded-b-[45%_55%_40%_60%/55%_40%_60%_45%]">
+                viewBox="0 0 40 40"
+                className="absolute -top-4 right-4 z-20 h-9 w-9 text-emerald-500"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+              >
+                <path d="M8 22 L14 10" />
+                <path d="M18 24 L28 14" />
+                <path d="M23 31 L35 28" />
+              </svg>
+
+              {/* Tilted rounded-square gradient shape + bottom-clipped portrait */}
+              <div className="relative h-full w-full -rotate-6 overflow-hidden rounded-[2.75rem] bg-gradient-to-br from-[var(--accent)] via-emerald-500 to-green-600 shadow-2xl">
                 <Image
                   src={mediaUrl(portrait)}
                   alt="Portrait of Hamza Idiris"
                   width={640}
                   height={800}
                   priority
-                  className="h-full w-full scale-125 translate-y-1 object-cover object-top drop-shadow-2xl"
+                  className="h-full w-full rotate-6 scale-125 -translate-y-4 object-cover object-top drop-shadow-2xl"
+                />
+              </div>
+
+              {/* Top pop-out layer so head rises above the tilted square */}
+              <div className="pointer-events-none absolute inset-x-0 -top-12 bottom-1/2 overflow-hidden">
+                <Image
+                  src={mediaUrl(portrait)}
+                  alt=""
+                  aria-hidden="true"
+                  width={640}
+                  height={800}
+                  priority
+                  className="h-[200%] w-full scale-125 translate-y-8 object-cover object-top drop-shadow-2xl"
                 />
               </div>
             </div>
           ) : (
-            <div className="relative aspect-[4/5] w-full rounded-[45%_55%_40%_60%/55%_40%_60%_45%] border border-[var(--line)] bg-[var(--surface)]" />
+            <div className="relative aspect-square w-full max-w-[340px] -rotate-6 rounded-[2.75rem] border border-[var(--line)] bg-[var(--surface)]" />
           )}
         </div>
       </section>
